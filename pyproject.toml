@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lorenz-attractor"
+version = "0.1.0"
+description = "Simulate and animate the Lorenz butterfly attractor with RK4 and matplotlib"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Your Name" }]
+requires-python = ">=3.10"
+keywords = ["lorenz", "chaos", "attractor", "dynamical-systems", "visualization"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+    "numpy>=1.24",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+lorenz = "lorenz.cli:main"
+
+[project.urls]
+Repository = "https://github.com/yourname/lorenz-attractor"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lorenz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.coverage.run]
+source = ["lorenz"]
