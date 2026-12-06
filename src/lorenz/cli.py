@@ -20,9 +20,13 @@ from .system import LorenzParams
 def _add_common_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--sigma", type=float, default=10.0, help="Prandtl number (default: 10)")
     parser.add_argument("--rho", type=float, default=28.0, help="Rayleigh number (default: 28)")
-    parser.add_argument("--beta", type=float, default=8.0 / 3.0, help="Geometric factor (default: 8/3)")
+    parser.add_argument(
+        "--beta", type=float, default=8.0 / 3.0, help="Geometric factor (default: 8/3)"
+    )
     parser.add_argument("--dt", type=float, default=0.005, help="Integration step (default: 0.005)")
-    parser.add_argument("--steps", type=int, default=12_000, help="Number of steps (default: 12000)")
+    parser.add_argument(
+        "--steps", type=int, default=12_000, help="Number of steps (default: 12000)"
+    )
     parser.add_argument(
         "--perturbation", type=float, default=1e-3,
         help="Initial offset of the twin trajectory (default: 1e-3)",

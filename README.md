@@ -6,7 +6,7 @@ systems have deeply inspired me. It is a delightful memory of my academic
 journey in Europe.
 
 <p align="center">
-  <img src="assets/lorenz.gif" alt="Green and blue trajectories tracing the Lorenz butterfly attractor" width="448">
+  <img src="assets/lorenz.gif" alt="Green and blue trajectories tracing the Lorenz butterfly attractor" width="403">
 </p>
 
 ## Run
