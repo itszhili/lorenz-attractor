@@ -11,12 +11,12 @@ from .simulate import TwinResult
 
 __all__ = ["plot_butterfly", "plot_separation", "PRIMARY_COLOR", "TWIN_COLOR"]
 
-PRIMARY_COLOR = "#0F6E56"
-TWIN_COLOR = "#534AB7"
+PRIMARY_COLOR = "#16803C"
+TWIN_COLOR = "#246BFE"
 BACKGROUND = "#FFFFFF"
 
 
-def plot_butterfly(result: TwinResult, linewidth: float = 0.5) -> Figure:
+def plot_butterfly(result: TwinResult, linewidth: float = 1.5) -> Figure:
     """Plot both trajectories projected onto the classic x-z plane.
 
     This is the viewing angle of Lorenz's original 1963 paper, in which the

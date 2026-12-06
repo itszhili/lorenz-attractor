@@ -32,10 +32,11 @@ def _fading_segments(points: np.ndarray, max_len: int) -> tuple[np.ndarray, np.n
 
 def animate_butterfly(
     result: TwinResult | None = None,
-    steps_per_frame: int = 12,
+    steps_per_frame: int = 25,
     trail_length: int = 4000,
     figsize: tuple[float, float] = (7.0, 6.0),
     dpi: int = 100,
+    interval: int = 60,
 ) -> tuple[plt.Figure, FuncAnimation]:
     """Create the two-pen butterfly animation.
 
@@ -45,6 +46,7 @@ def animate_butterfly(
         trail_length: Number of recent points kept visible per trajectory.
         figsize: Figure size in inches.
         dpi: Figure resolution.
+        interval: Delay between frames in milliseconds.
 
     Returns:
         The figure and the :class:`~matplotlib.animation.FuncAnimation`.
@@ -65,8 +67,8 @@ def animate_butterfly(
     ax.set_aspect("equal", adjustable="box")
     ax.axis("off")
 
-    trail1 = LineCollection([], colors=PRIMARY_COLOR, linewidths=1.1, capstyle="round")
-    trail2 = LineCollection([], colors=TWIN_COLOR, linewidths=1.1, capstyle="round")
+    trail1 = LineCollection([], colors=PRIMARY_COLOR, linewidths=1.65, capstyle="round")
+    trail2 = LineCollection([], colors=TWIN_COLOR, linewidths=1.65, capstyle="round")
     ax.add_collection(trail1)
     ax.add_collection(trail2)
     head1, = ax.plot([], [], "o", color=PRIMARY_COLOR, markersize=5)
@@ -87,7 +89,7 @@ def animate_butterfly(
             head.set_data([pts[-1, 0]], [pts[-1, 1]])
         return trail1, trail2, head1, head2
 
-    animation = FuncAnimation(fig, update, frames=n_frames, interval=33, blit=True)
+    animation = FuncAnimation(fig, update, frames=n_frames, interval=interval, blit=True)
     return fig, animation
 
 

@@ -22,7 +22,7 @@ def _add_common_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--rho", type=float, default=28.0, help="Rayleigh number (default: 28)")
     parser.add_argument("--beta", type=float, default=8.0 / 3.0, help="Geometric factor (default: 8/3)")
     parser.add_argument("--dt", type=float, default=0.005, help="Integration step (default: 0.005)")
-    parser.add_argument("--steps", type=int, default=10_000, help="Number of steps (default: 10000)")
+    parser.add_argument("--steps", type=int, default=12_000, help="Number of steps (default: 12000)")
     parser.add_argument(
         "--perturbation", type=float, default=1e-3,
         help="Initial offset of the twin trajectory (default: 1e-3)",
@@ -42,16 +42,20 @@ def build_parser() -> argparse.ArgumentParser:
 
     anim = sub.add_parser("animate", help="Animated butterfly (GIF/MP4)")
     _add_common_args(anim)
-    anim.add_argument("--fps", type=int, default=30, help="Frames per second (default: 30)")
+    anim.add_argument("--fps", type=int, default=15, help="Frames per second (default: 15)")
     anim.add_argument(
-        "--steps-per-frame", type=int, default=12,
-        help="Integration steps advanced per frame (default: 12)",
+        "--steps-per-frame", type=int, default=25,
+        help="Integration steps advanced per frame (default: 25)",
     )
     anim.add_argument(
         "--trail", type=int, default=4000,
         help="Trail length in points (default: 4000)",
     )
     anim.add_argument("--dpi", type=int, default=100, help="Figure DPI (default: 100)")
+    anim.add_argument(
+        "--interval", type=int, default=60,
+        help="Delay between frames in milliseconds (default: 60)",
+    )
 
     return parser
 
@@ -75,6 +79,7 @@ def main(argv: list[str] | None = None) -> int:
             steps_per_frame=args.steps_per_frame,
             trail_length=args.trail,
             dpi=args.dpi,
+            interval=args.interval,
         )
 
     print(f"Wrote {path}")
